@@ -342,7 +342,7 @@
     document.getElementById('twitchLoginBtn').addEventListener('click', async function() {
       var res = await supabaseClient.auth.signInWithOAuth({
         provider: 'twitch',
-        options: { redirectTo: window.location.href.split('#')[0] } }
+        options: { redirectTo: window.location.href.split('#')[0] } 
       });
       if (res.error) showError(res.error.message);
     });
