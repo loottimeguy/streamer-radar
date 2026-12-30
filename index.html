@@ -48,7 +48,7 @@
       animation: radarPulse 2.4s infinite ease-out;
     }
   </style>
-  <script src="https://jsdelivr.net"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="icon" type="image/png" href="icon.png" />
   <link rel="apple-touch-icon" href="icon.png" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -175,9 +175,42 @@
         </div>
       </details>
     </section>
+	      
+	<!-- SETTINGS & ACCOUNT-VERWALTUNG (nur eingeloggt sichtbar) -->
+    <section id="settingsSection" class="hidden" style="margin-top: 24px;">
+      <details class="bg-slate-900 p-5 rounded-2xl border border-slate-800">
+        <summary style="cursor: pointer; font-weight: 700; font-size: 0.9rem; color: #cbd5e1; list-style: none;">
+          ⚙️ Einstellungen, Datenschutz & Account verwalten ▾
+        </summary>
 
+        <div style="margin-top: 16px; border-top: 1px solid #1e293b; padding-top: 16px;">
+          <label class="text-xs text-slate-400">Maximaler Radar-Suchradius</label>
+          <select id="radiusSelect" style="width: 100%; background: #1e293b; border: 1px solid #334155; color: #fff; border-radius: 8px; padding: 10px; font-size: 0.9rem;">
+            <option value="10000">Bis 10 km (Nachbarorte)</option>
+            <option value="30000">Bis 30 km (Region)</option>
+            <option value="50000" selected>Bis 50 km (Standard)</option>
+            <option value="100000">Bis 100 km (Großraum)</option>
+          </select>
 
-	  <!-- FUSSZEILE: IMPRESSUM / KONTAKT / DATENSCHUTZ (immer sichtbar) -->
+          <div style="margin-top: 20px;">
+            <p class="text-xs text-slate-400" style="margin-bottom: 6px;">Transparenz (Art. 15 DSGVO): Alle über Dich gespeicherten Datenbank-Einträge einsehen oder herunterladen:</p>
+            <button id="exportDataBtn" style="background: #1e293b; border: 1px solid #334155; margin-top: 4px; font-size: 0.85rem;">
+              📄 Gespeicherte Daten anzeigen / herunterladen
+            </button>
+            <pre id="dataPreviewBox" class="hidden" style="margin-top: 10px; background: #020617; border: 1px solid #1e293b; padding: 10px; border-radius: 8px; font-size: 0.72rem; color: #94a3b8; overflow-x: auto; white-space: pre-wrap;"></pre>
+          </div>
+
+          <div style="margin-top: 24px; padding-top: 16px; border-top: 1px solid #1e293b;">
+            <p class="text-xs text-slate-400" style="margin-bottom: 6px;">Recht auf Löschung (Art. 17 DSGVO): Account & alle hinterlegten Standort-/Profildaten unwiderruflich entfernen:</p>
+            <button id="deleteAccountBtn" style="background: #991b1b; margin-top: 4px; font-size: 0.85rem;">
+              🗑️ Account & Daten komplett löschen
+            </button>
+          </div>
+        </div>
+      </details>
+    </section>
+
+  <!-- FUSSZEILE: IMPRESSUM / KONTAKT / DATENSCHUTZ (immer sichtbar) -->
     <footer style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #1e293b; text-align: center; font-size: 0.75rem; color: #64748b;">
       <details>
         <summary style="cursor: pointer; text-decoration: underline;">Impressum, Kontakt & Datenschutzhinweis</summary>
