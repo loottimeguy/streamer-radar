@@ -70,7 +70,7 @@
           <input type="checkbox" id="ageConfirmCheck" style="accent-color: #9146FF; width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0;">
           <span>Ich bestätige, dass ich <strong>mindestens 18 Jahre alt</strong> bin und die Datenschutzhinweise zur Kenntnis genommen habe.</span>
         </label>
-
+			
         <button id="twitchLoginBtn" disabled style="opacity: 0.45; cursor: not-allowed;">
           <span>Mit Twitch verifizieren & einloggen</span>
         </button>
@@ -149,6 +149,7 @@
         <textarea id="feedbackInput" rows="3" placeholder="Deine Nachricht an den Entwickler..." style="width: 100%; background: #1e293b; border: 1px solid #334155; color: #fff; border-radius: 8px; padding: 10px; font-size: 0.9rem; font-family: inherit; resize: vertical;"></textarea>
         <button id="sendFeedbackBtn" style="background: #334155; margin-top: 10px;">✉️ Feedback absenden</button>
         <p id="feedbackStatus" class="text-xs text-center" style="margin-top: 8px;"></p>
+		 <div id="myFeedbackList" style="margin-top: 14px;"></div>
       </div>
 	  
   </div>
@@ -247,6 +248,7 @@
         rankEl.textContent = profile.broadcaster_type;
         rankEl.classList.remove('hidden');
       }
+		 loadMyFeedback();
     }
 
 	var ageCheck = document.getElementById('ageConfirmCheck');
@@ -474,7 +476,36 @@ document.getElementById('sendFeedbackBtn').addEventListener('click', async funct
   });
   msg.textContent = res.error ? 'Fehler: ' + res.error.message : '✓ Gesendet!';
   if (!res.error) inp.value = '';
+	if (!res.error) loadMyFeedback();
 });
+    async function loadMyFeedback() {
+      if (!currentUser) return;
+      var box = document.getElementById('myFeedbackList');
+      var res = await supabaseClient.from('feedback')
+        .select('message, admin_reply, created_at')
+        .eq('user_id', currentUser.id)
+        .order('created_at', { ascending: false })
+        .limit(5);
+
+      if (res.error || !res.data || res.data.length === 0) {
+        box.innerHTML = '';
+        return;
+      }
+
+      var html = '';
+      for (var i = 0; i < res.data.length; i++) {
+        var f = res.data[i];
+        var replyHtml = f.admin_reply
+          ? '<div style="margin-top: 6px; padding-top: 6px; border-top: 1px solid #334155; color: #34d399;"><strong>📬 Antwort vom Entwickler:</strong> ' + f.admin_reply + '</div>'
+          : '<div style="margin-top: 4px; color: #64748b; font-style: italic;">⏳ Noch keine Antwort</div>';
+
+        html += '<div style="background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 10px; margin-top: 8px; font-size: 0.8rem;">' +
+          '<div style="color: #cbd5e1;"><strong>Du:</strong> ' + f.message + '</div>' +
+          replyHtml +
+        '</div>';
+      }
+      box.innerHTML = html;
+    }
 
   </script>
 </body>
