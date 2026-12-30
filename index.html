@@ -176,7 +176,23 @@
       </details>
     </section>
 
-    <!-- FUSSZEILE: IMPRESSUM / KONTAKT / DATENSCHUTZ (immer sichtbar) -->
+    <!-- Feedback & Ideen Box (zuklappbar) -->
+      <details class="bg-slate-900 p-5 rounded-2xl border border-slate-800" style="margin-top: 16px;">
+        <summary style="cursor: pointer; font-weight: 700; font-size: 0.9rem; color: #cbd5e1; list-style: none;">
+          💬 Feedback & Ideen ▾
+        </summary>
+
+        <div style="margin-top: 16px; border-top: 1px solid #1e293b; padding-top: 16px;">
+          <p class="text-xs text-slate-400" style="margin-bottom: 10px;">Bug gefunden, Wunsch-Feature oder einfach Hallo sagen? Schreib mir direkt:</p>
+          <textarea id="feedbackInput" rows="3" placeholder="Deine Nachricht an den Entwickler..." style="width: 100%; background: #1e293b; border: 1px solid #334155; color: #fff; border-radius: 8px; padding: 10px; font-size: 0.9rem; font-family: inherit; resize: vertical;"></textarea>
+          <button id="sendFeedbackBtn" style="background: #334155; margin-top: 10px;">✉️ Feedback absenden</button>
+          <p id="feedbackStatus" class="text-xs text-center" style="margin-top: 8px;"></p>
+          <div id="myFeedbackList" style="margin-top: 14px;"></div>
+        </div>
+      </details>
+
+
+	  <!-- FUSSZEILE: IMPRESSUM / KONTAKT / DATENSCHUTZ (immer sichtbar) -->
     <footer style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #1e293b; text-align: center; font-size: 0.75rem; color: #64748b;">
       <details>
         <summary style="cursor: pointer; text-decoration: underline;">Impressum, Kontakt & Datenschutzhinweis</summary>
@@ -188,18 +204,7 @@
           Beim Klick auf den Login-Button wirst du zur Authentifizierung an Twitch (Twitch Interactive, Inc.) weitergeleitet. Auf dieser Seite selbst werden keine Tracking- oder Werbe-Cookies eingesetzt, sondern nur technisch notwendige Sitzungsdaten (Login-Token) lokal gespeichert. Koordinaten werden bereits im Browser vergröbert und ausschließlich serverseitig in der EU (Supabase Frankfurt) zur Berechnung grober Entfernungsstufen genutzt. Du kannst deine Daten jederzeit einsehen oder deinen Account restlos löschen.</p>
         </div>
       </details>
-    </footer>
-
-	  <!-- Feedback & Ideen Box -->
-      <div class="bg-slate-900 p-5 rounded-2xl border border-slate-800" style="margin-top: 24px;">
-        <h3>💬 Feedback & Ideen</h3>
-        <p class="text-xs text-slate-400" style="margin-bottom: 10px;">Bug gefunden, Wunsch-Feature oder einfach Hallo sagen? Schreib mir direkt:</p>
-        <textarea id="feedbackInput" rows="3" placeholder="Deine Nachricht an den Entwickler..." style="width: 100%; background: #1e293b; border: 1px solid #334155; color: #fff; border-radius: 8px; padding: 10px; font-size: 0.9rem; font-family: inherit; resize: vertical;"></textarea>
-        <button id="sendFeedbackBtn" style="background: #334155; margin-top: 10px;">✉️ Feedback absenden</button>
-        <p id="feedbackStatus" class="text-xs text-center" style="margin-top: 8px;"></p>
-		 <div id="myFeedbackList" style="margin-top: 14px;"></div>
-      </div>
-	  
+    </footer>  
   </div>
   
   
