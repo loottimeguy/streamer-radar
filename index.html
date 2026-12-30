@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Live Streamer Radar für Twitch – Creator Radar</title>
-    <style>
+  <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { background-color: #020617; color: #f1f5f9; font-family: system-ui, -apple-system, sans-serif; line-height: 1.5; padding: 16px; }
     .max-w-md { max-width: 440px; margin: 0 auto; }
@@ -34,7 +34,7 @@
     .flex { display: flex; align-items: center; gap: 12px; }
     .justify-between { justify-content: space-between; }
     a { color: #c084fc; text-decoration: underline; font-weight: 700; }
-		@keyframes radarPulse {
+    @keyframes radarPulse {
       0% { transform: scale(0.95); opacity: 0.75; }
       70% { transform: scale(1.45); opacity: 0; }
       100% { transform: scale(1.45); opacity: 0; }
@@ -48,34 +48,26 @@
       animation: radarPulse 2.4s infinite ease-out;
     }
   </style>
-  
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <link rel="icon" type="image/png" href="icon.png" />
-	<link rel="apple-touch-icon" href="icon.png" />
-	<meta name="apple-mobile-web-app-capable" content="yes" />
-	<meta name="apple-mobile-web-app-title" content="StreamRadar" />
+  <script src="https://jsdelivr.net"></script>
+  <link rel="icon" type="image/png" href="icon.png" />
+  <link rel="apple-touch-icon" href="icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="StreamRadar" />
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen font-sans">
+<body>
 
-  <div class="max-w-md mx-auto p-4">
-    <header class="flex items-center justify-between py-4 border-b border-slate-800">
-      <div class="flex items-center gap-2.5">
-        <span class="relative flex h-3 w-3">
-          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-purple-400 opacity-75"></span>
-          <span class="relative inline-flex rounded-full h-3 w-3 bg-purple-500"></span>
-        </span>
-        <div>
-          <h1 class="text-xl font-bold tracking-tight">Live Streamer Radar</h1>
-          <p class="text-xs text-slate-400" style="margin-top: 2px;">Vernetze dich mit Twitch-Streamern in deiner Nähe</p>
-        </div>
+  <div class="max-w-md">
+    <header>
+      <div>
+        <h1>Live Streamer Radar</h1>
+        <p class="text-xs text-slate-400" style="margin-top: 2px;">Vernetze dich mit Twitch-Streamern in deiner Nähe</p>
       </div>
-      <button id="logoutBtn" class="hidden text-xs text-slate-400 hover:text-white underline">Abmelden</button>
+      <button id="logoutBtn" class="hidden">Abmelden</button>
     </header>
 
-	    <section id="authSection">
+    <!-- STARTSEITE / LOGIN -->
+    <section id="authSection">
       <div class="bg-slate-900 text-center" style="padding: 28px 22px; border: 1px solid #2e1065; background: linear-gradient(180deg, #13112b 0%, #0f172a 100%); box-shadow: 0 20px 40px -15px rgba(145, 70, 255, 0.25);">
-        
-        <!-- Animiertes Radar-Emblem -->
         <div style="position: relative; width: 68px; height: 68px; margin: 0 auto 18px auto; display: flex; align-items: center; justify-content: center;">
           <span class="radar-ring"></span>
           <div style="position: relative; width: 56px; height: 56px; border-radius: 18px; background: linear-gradient(135deg, #9146FF, #4f46e5); display: flex; align-items: center; justify-content: center; font-size: 1.6rem; box-shadow: 0 8px 20px rgba(145, 70, 255, 0.4);">
@@ -90,7 +82,6 @@
           Finde verifizierte Twitch-Streamer in Deiner Region für spontane IRL-Collabs, Technik-Hilfe oder einen Kaffee – <strong style="color: #e2e8f0;">dein genauer Standort bleibt immer geheim.</strong>
         </p>
 
-        <!-- 3 Mini-Badges (Vertrauen auf einen Blick) -->
         <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 20px; text-align: center;">
           <div style="background: rgba(30, 41, 59, 0.7); border: 1px solid #334155; border-radius: 10px; padding: 8px 4px; font-size: 0.72rem; color: #cbd5e1;">
             🔒<br><strong>Anti-Doxxing</strong><br><span style="color: #94a3b8; font-size: 0.65rem;">Nur grobe Radien</span>
@@ -117,40 +108,35 @@
       </div>
     </section>
 
-	      <section id="appSection" class="hidden mt-6 space-y-6">
-      <div class="bg-slate-900 p-5 rounded-2xl border border-slate-800 space-y-4">
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-3">
-            <img id="userAvatar" src="" alt="Avatar" class="hidden w-12 h-12 rounded-full object-cover border-2 border-purple-500" />
+    <!-- EINGELOGGTER RADAR-BEREICH -->
+    <section id="appSection" class="hidden">
+      <div class="bg-slate-900">
+        <div class="flex justify-between">
+          <div class="flex">
+            <img id="userAvatar" src="" alt="Avatar" class="hidden" />
             <div>
-              <div class="flex items-center gap-1.5">
-                <span class="text-xs px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-300 font-medium">🎥 Streamer</span>
-                <span id="userRankBadge" class="hidden text-xs px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-medium uppercase">Affiliate</span>
+              <div>
+                <span class="text-xs text-purple-300">🎥 Streamer</span>
+                <span id="userRankBadge" class="hidden text-xs text-amber-300">Affiliate</span>
               </div>
-              <h2 id="displayUsername" class="text-lg font-bold mt-1">Lade...</h2>
+              <h2 id="displayUsername" style="margin-top: 4px;">Lade...</h2>
             </div>
           </div>
-          <label class="flex items-center gap-2 text-xs cursor-pointer bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-700">
-            <input type="checkbox" id="visibleToggle" checked class="accent-purple-500 w-4 h-4">
+          <label class="flex text-xs" style="cursor: pointer; background: #1e293b; padding: 6px 10px; border-radius: 8px; border: 1px solid #334155; margin: 0;">
+            <input type="checkbox" id="visibleToggle" checked style="accent-color: #a855f7; width: 16px; height: 16px;">
             <span>Sichtbar</span>
           </label>
         </div>
 
-        <div class="space-y-3 pt-1">
-          <div>
-            <label class="block text-xs text-slate-400 mb-1">Status / Collab-Idee</label>
-            <input id="statusInput" type="text" placeholder="z.B. Offen für spontanen Kaffee / IRL-Collab" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-2.5 text-sm" />
-          </div>
+        <div>
+          <label class="text-xs text-slate-400">Status / Collab-Idee</label>
+          <input id="statusInput" type="text" placeholder="z.B. Offen für spontanen Kaffee / IRL-Collab" />
 
-          <div>
-            <label class="block text-xs text-slate-400 mb-1">Discord-Name (optional, für Direktnachrichten)</label>
-            <input id="discordInput" type="text" placeholder="z.B. dein_discord_name (unten links in Discord)" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-2.5 text-sm" />
-          </div>
+          <label class="text-xs text-slate-400">Discord-Name (optional, für Direktnachrichten)</label>
+          <input id="discordInput" type="text" placeholder="z.B. dein_discord_name (unten links in Discord)" />
 
-          <div>
-            <label class="block text-xs text-slate-400 mb-1">Ort oder PLZ (falls Browser-GPS deaktiviert ist)</label>
-            <input id="manualLocationInput" type="text" placeholder="z.B. 51427 oder Köln" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-2.5 text-sm" />
-          </div>
+          <label class="text-xs text-slate-400">Ort oder PLZ (falls Browser-GPS deaktiviert ist)</label>
+          <input id="manualLocationInput" type="text" placeholder="z.B. 51427 oder Köln" />
 
           <label class="flex" style="margin-top: 14px; cursor: pointer; font-size: 0.85rem;">
             <input type="checkbox" id="soundToggle" checked style="accent-color: #a855f7; width: 16px; height: 16px;">
@@ -158,62 +144,23 @@
           </label>
         </div>
 
-        <button id="scanBtn" class="w-full bg-purple-600 hover:bg-purple-500 text-white font-semibold py-3 px-4 rounded-xl transition shadow-lg shadow-purple-900/30">
-          📡 Profil speichern & Radar scannen
-        </button>
-        <p id="statusMsg" class="text-xs text-slate-400 text-center"></p>
+        <button id="scanBtn">📡 Profil speichern & Radar scannen</button>
+        <p id="statusMsg" class="text-xs text-slate-400 text-center" style="margin-top: 8px;"></p>
       </div>
 
-      <div class="space-y-3">
-        <div class="flex items-center justify-between">
-          <h3 class="text-sm font-semibold uppercase tracking-wider text-slate-400">Streamer in deiner Nähe</h3>
+      <div>
+        <div class="flex justify-between">
+          <h3>Streamer in deiner Nähe</h3>
           <span id="resultCount" class="text-xs text-slate-500">0 gefunden</span>
         </div>
-
-        <div id="nearbyList" class="space-y-3">
-          <div class="text-center py-8 text-sm text-slate-500 bg-slate-900/50 rounded-xl border border-slate-800/50">
-            Klicke oben auf „Radar scannen“, um deinen ungefähren Bereich abzugleichen.
+        <div id="nearbyList">
+          <div class="bg-slate-900 text-center text-sm text-slate-500">
+            Klicke oben auf „Radar scannen“, um Deinen ungefähren Bereich abzugleichen.
           </div>
         </div>
       </div>
-    </section>
 
-
-
-	  <!-- SETTINGS & ACCOUNT-VERWALTUNG (nur eingeloggt sichtbar) -->
-    <section id="settingsSection" class="hidden" style="margin-top: 24px;">
-      <details class="bg-slate-900 p-5 rounded-2xl border border-slate-800">
-        <summary style="cursor: pointer; font-weight: 700; font-size: 0.9rem; color: #cbd5e1; list-style: none;">
-          ⚙️ Einstellungen, Datenschutz & Account verwalten ▾
-        </summary>
-
-        <div style="margin-top: 16px; border-top: 1px solid #1e293b; padding-top: 16px;">
-          <label class="text-xs text-slate-400">Maximaler Radar-Suchradius</label>
-          <select id="radiusSelect" style="width: 100%; background: #1e293b; border: 1px solid #334155; color: #fff; border-radius: 8px; padding: 10px; font-size: 0.9rem;">
-            <option value="10000">Bis 10 km (Nachbarorte)</option>
-            <option value="30000">Bis 30 km (Region)</option>
-            <option value="50000" selected>Bis 50 km (Standard)</option>
-            <option value="100000">Bis 100 km (Großraum)</option>
-          </select>
-
-          <div style="margin-top: 20px;">
-            <p class="text-xs text-slate-400" style="margin-bottom: 6px;">Transparenz (Art. 15 DSGVO): Alle über Dich gespeicherten Datenbank-Einträge einsehen oder herunterladen:</p>
-            <button id="exportDataBtn" style="background: #1e293b; border: 1px solid #334155; margin-top: 4px; font-size: 0.85rem;">
-              📄 Gespeicherte Daten anzeigen / herunterladen
-            </button>
-            <pre id="dataPreviewBox" class="hidden" style="margin-top: 10px; background: #020617; border: 1px solid #1e293b; padding: 10px; border-radius: 8px; font-size: 0.72rem; color: #94a3b8; overflow-x: auto; white-space: pre-wrap;"></pre>
-          </div>
-
-          <div style="margin-top: 24px; padding-top: 16px; border-top: 1px solid #1e293b;">
-            <p class="text-xs text-slate-400" style="margin-bottom: 6px;">Recht auf Löschung (Art. 17 DSGVO): Account & alle hinterlegten Standort-/Profildaten unwiderruflich entfernen:</p>
-            <button id="deleteAccountBtn" style="background: #991b1b; margin-top: 4px; font-size: 0.85rem;">
-              🗑️ Account & Daten komplett löschen
-            </button>
-          </div>
-        </div>
-      </details>
-		
-	  <!-- Feedback & Ideen Box (zuklappbar) -->
+      <!-- Feedback & Ideen Box (zuklappbar) -->
       <details class="bg-slate-900 p-5 rounded-2xl border border-slate-800" style="margin-top: 16px;">
         <summary style="cursor: pointer; font-weight: 700; font-size: 0.9rem; color: #cbd5e1; list-style: none;">
           💬 Feedback & Ideen ▾
