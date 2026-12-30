@@ -439,6 +439,8 @@
     if (savedLoc) document.getElementById('manualLocationInput').value = savedLoc;
 
     document.getElementById('scanBtn').addEventListener('click', async function() {
+      if (!currentProfile.location) document.getElementById('visibleToggle').checked = true;
+	
       var statusMsg = document.getElementById('statusMsg');
       var manualLoc = document.getElementById('manualLocationInput').value.trim();
       localStorage.setItem('saved_manual_loc', manualLoc);
