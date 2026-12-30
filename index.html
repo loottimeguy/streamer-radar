@@ -66,9 +66,15 @@
           <p class="text-sm text-slate-400">Finde verifizierte Creator für IRL-Collabs oder einen spontanen Kaffee – dein exakter Standort bleibt immer geheim.</p>
         </div>
 
-        <button id="twitchLoginBtn" class="w-full bg-[#9146FF] hover:bg-[#772ce8] text-white font-semibold py-3.5 px-4 rounded-xl transition shadow-lg shadow-purple-900/30 flex items-center justify-center gap-2">
+        <label style="display: flex; align-items: flex-start; gap: 10px; text-align: left; font-size: 0.8rem; color: #cbd5e1; margin-top: 16px; cursor: pointer; background: #1e293b; padding: 12px; border-radius: 10px; border: 1px solid #334155;">
+          <input type="checkbox" id="ageConfirmCheck" style="accent-color: #9146FF; width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0;">
+          <span>Ich bestätige, dass ich <strong>mindestens 18 Jahre alt</strong> bin und die Datenschutzhinweise zur Kenntnis genommen habe.</span>
+        </label>
+
+        <button id="twitchLoginBtn" disabled style="opacity: 0.45; cursor: not-allowed;">
           <span>Mit Twitch verifizieren & einloggen</span>
         </button>
+
 
         <p class="text-xs text-slate-500">Nur über Twitch-OAuth zugänglich – keine Zuschauer-Accounts.</p>
         <p id="authError" class="text-xs text-red-400 hidden"></p>
@@ -242,6 +248,21 @@
       }
     }
 
+	var ageCheck = document.getElementById('ageConfirmCheck');
+    var loginBtn = document.getElementById('twitchLoginBtn');
+
+    ageCheck.addEventListener('change', function() {
+      if (this.checked) {
+        loginBtn.disabled = false;
+        loginBtn.style.opacity = '1';
+        loginBtn.style.cursor = 'pointer';
+      } else {
+        loginBtn.disabled = true;
+        loginBtn.style.opacity = '0.45';
+        loginBtn.style.cursor = 'not-allowed';
+      }
+    });
+	  
     document.getElementById('twitchLoginBtn').addEventListener('click', async function() {
       var res = await supabaseClient.auth.signInWithOAuth({
         provider: 'twitch',
