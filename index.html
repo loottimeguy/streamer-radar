@@ -34,6 +34,19 @@
     .flex { display: flex; align-items: center; gap: 12px; }
     .justify-between { justify-content: space-between; }
     a { color: #c084fc; text-decoration: underline; font-weight: 700; }
+		@keyframes radarPulse {
+      0% { transform: scale(0.95); opacity: 0.75; }
+      70% { transform: scale(1.45); opacity: 0; }
+      100% { transform: scale(1.45); opacity: 0; }
+    }
+    .radar-ring {
+      position: absolute;
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      border: 2px solid #a855f7;
+      animation: radarPulse 2.4s infinite ease-out;
+    }
   </style>
   
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -81,66 +94,51 @@
       </div>
     </section>
 
-	<section id="appSection" class="hidden mt-6 space-y-6">
-      <div class="bg-slate-900 p-5 rounded-2xl border border-slate-800 space-y-4">
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-3">
-            <img id="userAvatar" src="" alt="Avatar" class="hidden w-12 h-12 rounded-full object-cover border-2 border-purple-500" />
-            <div>
-              <div class="flex items-center gap-1.5">
-                <span class="text-xs px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-300 font-medium">🎥 Streamer</span>
-                <span id="userRankBadge" class="hidden text-xs px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-medium uppercase">Affiliate</span>
-              </div>
-              <h2 id="displayUsername" class="text-lg font-bold mt-1">Lade...</h2>
-            </div>
+	    <section id="authSection">
+      <div class="bg-slate-900 text-center" style="padding: 28px 22px; border: 1px solid #2e1065; background: linear-gradient(180deg, #13112b 0%, #0f172a 100%); box-shadow: 0 20px 40px -15px rgba(145, 70, 255, 0.25);">
+        
+        <!-- Animiertes Radar-Emblem -->
+        <div style="position: relative; width: 68px; height: 68px; margin: 0 auto 18px auto; display: flex; align-items: center; justify-content: center;">
+          <span class="radar-ring"></span>
+          <div style="position: relative; width: 56px; height: 56px; border-radius: 18px; background: linear-gradient(135deg, #9146FF, #4f46e5); display: flex; align-items: center; justify-content: center; font-size: 1.6rem; box-shadow: 0 8px 20px rgba(145, 70, 255, 0.4);">
+            📡
           </div>
-          <label class="flex items-center gap-2 text-xs cursor-pointer bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-700">
-            <input type="checkbox" id="visibleToggle" checked class="accent-purple-500 w-4 h-4">
-            <span>Sichtbar</span>
-          </label>
         </div>
 
-        <div class="space-y-3 pt-1">
-          <div>
-            <label class="block text-xs text-slate-400 mb-1">Status / Collab-Idee</label>
-            <input id="statusInput" type="text" placeholder="z.B. Offen für spontanen Kaffee / IRL-Collab" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-2.5 text-sm" />
-          </div>
+        <h2 style="font-size: 1.3rem; font-weight: 800; line-height: 1.3; margin-bottom: 10px; color: #ffffff;">
+          Wer streamt eigentlich bei dir um die Ecke?
+        </h2>
+        <p class="text-sm text-slate-400" style="margin-bottom: 20px;">
+          Finde verifizierte Creator in deiner Region für spontane IRL-Collabs, Technik-Hilfe oder einen Kaffee – <strong style="color: #e2e8f0;">dein genauer Standort bleibt immer geheim.</strong>
+        </p>
 
-          <div>
-            <label class="block text-xs text-slate-400 mb-1">Discord-Name (optional, für Direktnachrichten)</label>
-            <input id="discordInput" type="text" placeholder="z.B. dein_discord_name (unten links in Discord)" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-2.5 text-sm" />
-		  </div>
-        </div>
-		
-		<div>
-            <label class="block text-xs text-slate-400 mb-1">Ort oder PLZ (falls Browser-GPS deaktiviert ist)</label>
-            <input id="manualLocationInput" type="text" placeholder="z.B. 51427 oder Köln" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-2.5 text-sm" />
+        <!-- 3 Mini-Badges (Vertrauen auf einen Blick) -->
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 20px; text-align: center;">
+          <div style="background: rgba(30, 41, 59, 0.7); border: 1px solid #334155; border-radius: 10px; padding: 8px 4px; font-size: 0.72rem; color: #cbd5e1;">
+            🔒<br><strong>Anti-Doxxing</strong><br><span style="color: #94a3b8; font-size: 0.65rem;">Nur grobe Radien</span>
           </div>
-		  
-		  <label class="flex" style="margin-top: 14px; cursor: pointer; font-size: 0.85rem;">
-          <input type="checkbox" id="soundToggle" checked style="accent-color: #a855f7; width: 16px; height: 16px;">
-          <span>🔔 Radar-Ping abspielen, wenn jemand Neues auftaucht (solange Tab offen)</span>
+          <div style="background: rgba(30, 41, 59, 0.7); border: 1px solid #334155; border-radius: 10px; padding: 8px 4px; font-size: 0.72rem; color: #cbd5e1;">
+            🎥<br><strong>Creator-Only</strong><br><span style="color: #94a3b8; font-size: 0.65rem;">Twitch-Verifiziert</span>
+          </div>
+          <div style="background: rgba(30, 41, 59, 0.7); border: 1px solid #334155; border-radius: 10px; padding: 8px 4px; font-size: 0.72rem; color: #cbd5e1;">
+            🇪🇺<br><strong>DSGVO-Safe</strong><br><span style="color: #94a3b8; font-size: 0.65rem;">Server in Frankfurt</span>
+          </div>
+        </div>
+
+        <label style="display: flex; align-items: flex-start; gap: 10px; text-align: left; font-size: 0.78rem; color: #cbd5e1; margin-top: 8px; cursor: pointer; background: rgba(15, 23, 42, 0.8); padding: 12px; border-radius: 10px; border: 1px solid #334155;">
+          <input type="checkbox" id="ageConfirmCheck" style="accent-color: #9146FF; width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0;">
+          <span>Ich bestätige, dass ich <strong>mindestens 18 Jahre alt</strong> bin und die Datenschutzhinweise zur Kenntnis genommen habe.</span>
         </label>
 
-        <button id="scanBtn" class="w-full bg-purple-600 hover:bg-purple-500 text-white font-semibold py-3 px-4 rounded-xl transition shadow-lg shadow-purple-900/30">
-          📡 Profil speichern & Radar scannen
+        <button id="twitchLoginBtn" disabled style="opacity: 0.45; cursor: not-allowed; margin-top: 14px; padding: 14px; font-size: 1rem; box-shadow: 0 4px 15px rgba(145, 70, 255, 0.3);">
+          <span>🎥 Mit Twitch verifizieren & einloggen</span>
         </button>
-        <p id="statusMsg" class="text-xs text-slate-400 text-center"></p>
-      </div>
 
-      <div class="space-y-3">
-        <div class="flex items-center justify-between">
-          <h3 class="text-sm font-semibold uppercase tracking-wider text-slate-400">Streamer in deiner Nähe</h3>
-          <span id="resultCount" class="text-xs text-slate-500">0 gefunden</span>
-        </div>
-
-        <div id="nearbyList" class="space-y-3">
-          <div class="text-center py-8 text-sm text-slate-500 bg-slate-900/50 rounded-xl border border-slate-800/50">
-            Klicke oben auf „Radar scannen“, um deinen ungefähren Bereich abzugleichen.
-          </div>
-        </div>
+        <p class="text-xs text-slate-500" style="margin-top: 12px;">Kein GPS nötig – optional reicht deine PLZ oder Stadt.</p>
+        <p id="authError" class="text-xs text-red-400 hidden" style="margin-top: 8px;"></p>
       </div>
     </section>
+
 
 	  <!-- SETTINGS & ACCOUNT-VERWALTUNG (nur eingeloggt sichtbar) -->
     <section id="settingsSection" class="hidden" style="margin-top: 24px;">
@@ -345,7 +343,7 @@
       setTimeout(function() { btn.textContent = oldText; }, 2000);
     }
 
-          var lastCoords = null;
+	var lastCoords = null;
     var knownUserIds = {};
     var firstScanDone = false;
 
