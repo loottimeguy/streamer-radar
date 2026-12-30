@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Streamer Radar – Creator Radar</title>
+    <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background-color: #020617; color: #f1f5f9; font-family: system-ui, -apple-system, sans-serif; line-height: 1.5; padding: 16px; }
+    .max-w-md { max-width: 440px; margin: 0 auto; }
+    .hidden { display: none !important; }
+    header { display: flex; align-items: center; justify-content: space-between; padding: 16px 0; border-bottom: 1px solid #1e293b; margin-bottom: 24px; }
+    h1 { font-size: 1.25rem; font-weight: 700; }
+    h2 { font-size: 1.1rem; font-weight: 700; }
+    h3 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: #94a3b8; margin-bottom: 12px; }
+    .bg-slate-900, .bg-slate-900\/50 { background-color: #0f172a; border: 1px solid #1e293b; border-radius: 16px; padding: 20px; margin-bottom: 16px; }
+    .text-center { text-align: center; }
+    .text-xs { font-size: 0.75rem; }
+    .text-sm { font-size: 0.875rem; }
+    .text-slate-400, .text-slate-500 { color: #94a3b8; }
+    .text-red-400 { color: #f87171; }
+    .text-emerald-400 { color: #34d399; background: rgba(16,185,129,0.1); padding: 4px 10px; border-radius: 8px; border: 1px solid rgba(16,185,129,0.2); display: inline-block; }
+    .text-purple-300 { color: #d8b4fe; background: rgba(168,85,247,0.2); padding: 2px 8px; border-radius: 99px; }
+    .text-amber-300 { color: #fcd34d; background: rgba(245,158,11,0.2); padding: 2px 8px; border-radius: 99px; }
+    label { display: block; margin-top: 12px; margin-bottom: 4px; }
+    input[type="text"] { width: 100%; background: #1e293b; border: 1px solid #334155; color: #fff; border-radius: 8px; padding: 10px; font-size: 0.9rem; }
+    button { cursor: pointer; border: none; border-radius: 12px; font-weight: 600; font-size: 0.95rem; padding: 12px 16px; width: 100%; margin-top: 16px; background: #9333ea; color: #fff; }
+    button:hover { background: #7e22ce; }
+    #logoutBtn { width: auto; margin: 0; padding: 6px 12px; background: transparent; color: #94a3b8; text-decoration: underline; font-size: 0.75rem; }
+    #twitchLoginBtn { background: #9146FF; }
+    img#userAvatar, #nearbyList img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 2px solid #a855f7; flex-shrink: 0; }
+    #nearbyList button { width: auto; margin-top: 0; padding: 6px 12px; font-size: 0.8rem; background: #4f46e5; border-radius: 8px; }
+    .pt-2 { margin-top: 12px; padding-top: 12px; border-top: 1px solid #1e293b; }
+    .flex { display: flex; align-items: center; gap: 12px; }
+    .justify-between { justify-content: space-between; }
+    a { color: #c084fc; text-decoration: underline; font-weight: 700; }
+  </style>
+  <script src="https://tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link rel="icon" type="image/png" href="icon.png" />
+	<link rel="apple-touch-icon" href="icon.png" />
+	<meta name="apple-mobile-web-app-capable" content="yes" />
+	<meta name="apple-mobile-web-app-title" content="StreamRadar" />
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans">
+
+  <div class="max-w-md mx-auto p-4">
+    <header class="flex items-center justify-between py-4 border-b border-slate-800">
+      <div class="flex items-center gap-2.5">
+        <span class="relative flex h-3 w-3">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-purple-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-3 w-3 bg-purple-500"></span>
+        </span>
+        <h1 class="text-xl font-bold tracking-tight">Live Streamer Radar</h1>
+      </div>
+      <button id="logoutBtn" class="hidden text-xs text-slate-400 hover:text-white underline">Abmelden</button>
+    </header>
+
+    <section id="authSection" class="mt-8 space-y-6">
+      <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800 space-y-5 text-center">
+        <div class="w-12 h-12 mx-auto rounded-2xl bg-purple-600/20 border border-purple-500/30 flex items-center justify-center text-2xl">
+          📡
+        </div>
+        <div class="space-y-2">
+          <h2 class="text-lg font-semibold">Vernetze dich mit Streamern in deiner Nähe</h2>
+          <p class="text-sm text-slate-400">Finde verifizierte Creator für IRL-Collabs oder einen spontanen Kaffee – dein exakter Standort bleibt immer geheim.</p>
+        </div>
+
+        <button id="twitchLoginBtn" class="w-full bg-[#9146FF] hover:bg-[#772ce8] text-white font-semibold py-3.5 px-4 rounded-xl transition shadow-lg shadow-purple-900/30 flex items-center justify-center gap-2">
+          <span>Mit Twitch verifizieren & einloggen</span>
+        </button>
+
+        <p class="text-xs text-slate-500">Nur über Twitch-OAuth zugänglich – keine Zuschauer-Accounts.</p>
+        <p id="authError" class="text-xs text-red-400 hidden"></p>
+      </div>
+    </section>
+	
+	<!-- Feedback & Ideen Box -->
+      <div class="bg-slate-900 p-5 rounded-2xl border border-slate-800" style="margin-top: 24px;">
+        <h3>💬 Feedback & Ideen</h3>
+        <p class="text-xs text-slate-400" style="margin-bottom: 10px;">Bug gefunden, Wunsch-Feature oder einfach Hallo sagen? Schreib mir direkt:</p>
+        <textarea id="feedbackInput" rows="3" placeholder="Deine Nachricht an den Entwickler..." style="width: 100%; background: #1e293b; border: 1px solid #334155; color: #fff; border-radius: 8px; padding: 10px; font-size: 0.9rem; font-family: inherit; resize: vertical;"></textarea>
+        <button id="sendFeedbackBtn" style="background: #334155; margin-top: 10px;">✉️ Feedback absenden</button>
+        <p id="feedbackStatus" class="text-xs text-center" style="margin-top: 8px;"></p>
+      </div>
+
+    <section id="appSection" class="hidden mt-6 space-y-6">
+      <div class="bg-slate-900 p-5 rounded-2xl border border-slate-800 space-y-4">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <img id="userAvatar" src="" alt="Avatar" class="hidden w-12 h-12 rounded-full object-cover border-2 border-purple-500" />
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="text-xs px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-300 font-medium">🎥 Streamer</span>
+                <span id="userRankBadge" class="hidden text-xs px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-medium uppercase">Affiliate</span>
+              </div>
+              <h2 id="displayUsername" class="text-lg font-bold mt-1">Lade...</h2>
+            </div>
+          </div>
+          <label class="flex items-center gap-2 text-xs cursor-pointer bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-700">
+            <input type="checkbox" id="visibleToggle" checked class="accent-purple-500 w-4 h-4">
+            <span>Sichtbar</span>
+          </label>
+        </div>
+
+        <div class="space-y-3 pt-1">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Status / Collab-Idee</label>
+            <input id="statusInput" type="text" placeholder="z.B. Offen für spontanen Kaffee / IRL-Collab" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-2.5 text-sm" />
+          </div>
+
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Discord-Name (optional, für Direktnachrichten)</label>
+            <input id="discordInput" type="text" placeholder="z.B. dein_discord_name (unten links in Discord)" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-2.5 text-sm" />
+		  </div>
+        </div>
+		
+		<div>
+            <label class="block text-xs text-slate-400 mb-1">Ort oder PLZ (falls Browser-GPS deaktiviert ist)</label>
+            <input id="manualLocationInput" type="text" placeholder="z.B. 51427 oder Köln" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-2.5 text-sm" />
+          </div>
+		  
+		  <label class="flex" style="margin-top: 14px; cursor: pointer; font-size: 0.85rem;">
+          <input type="checkbox" id="soundToggle" checked style="accent-color: #a855f7; width: 16px; height: 16px;">
+          <span>🔔 Radar-Ping abspielen, wenn jemand Neues auftaucht (solange Tab offen)</span>
+        </label>
+
+        <button id="scanBtn" class="w-full bg-purple-600 hover:bg-purple-500 text-white font-semibold py-3 px-4 rounded-xl transition shadow-lg shadow-purple-900/30">
+          📡 Profil speichern & Radar scannen
+        </button>
+        <p id="statusMsg" class="text-xs text-slate-400 text-center"></p>
+      </div>
+
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-semibold uppercase tracking-wider text-slate-400">Streamer in deiner Nähe</h3>
+          <span id="resultCount" class="text-xs text-slate-500">0 gefunden</span>
+        </div>
+
+        <div id="nearbyList" class="space-y-3">
+          <div class="text-center py-8 text-sm text-slate-500 bg-slate-900/50 rounded-xl border border-slate-800/50">
+            Klicke oben auf „Radar scannen“, um deinen ungefähren Bereich abzugleichen.
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+  
+  
+  <script>
+    var S = String.fromCharCode(47);
+    var P = 'https:' + S + S;
+    var SUPABASE_URL = P + 'aopnzmweorswrlbcwtnx.supabase.co';
+    var SUPABASE_ANON_KEY = 'sb_publishable_eBDModrO_fWaaf6McFb_eA_XN3liwcB';
+    var supabaseClient = null;
+    var currentUser = null;
+    var currentProfile = null;
+
+    var authSection = document.getElementById('authSection');
+    var appSection = document.getElementById('appSection');
+    var logoutBtn = document.getElementById('logoutBtn');
+    var authError = document.getElementById('authError');
+
+    function loadScript(src, callback) {
+      var s = document.createElement('script');
+      s.src = src;
+      s.onload = callback || function() {};
+      document.head.appendChild(s);
+    }
+
+    window.addEventListener('DOMContentLoaded', async function() {
+       supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        var sessionRes = await supabaseClient.auth.getSession();
+        if (sessionRes.data && sessionRes.data.session) {
+          handleUserLogin(sessionRes.data.session.user);
+        }
+        supabaseClient.auth.onAuthStateChange(function(_event, session) {
+          if (session) handleUserLogin(session.user);
+          else showAuth();
+        });
+    });
+
+    function showAuth() {
+      authSection.classList.remove('hidden');
+      appSection.classList.add('hidden');
+      logoutBtn.classList.add('hidden');
+    }
+
+    async function handleUserLogin(user) {
+      currentUser = user;
+      authSection.classList.add('hidden');
+      appSection.classList.remove('hidden');
+      logoutBtn.classList.remove('hidden');
+
+      var meta = user.user_metadata || {};
+      var customClaims = meta.custom_claims || {};
+      var twitchName = meta.nickname || meta.full_name || meta.name || 'Streamer';
+      var avatar = meta.avatar_url || meta.picture || null;
+      var rank = customClaims.broadcaster_type || '';
+
+      var res = await supabaseClient.from('profiles').select('*').eq('id', user.id).single();
+      var profile = res.data;
+
+      if (!profile) {
+        var insertRes = await supabaseClient.from('profiles').insert({
+          id: user.id,
+          username: twitchName,
+          avatar_url: avatar,
+          broadcaster_type: rank,
+          group_type: 'streamer'
+        }).select().single();
+        profile = insertRes.data;
+      } else {
+        await supabaseClient.from('profiles').update({
+          username: twitchName,
+          avatar_url: avatar,
+          broadcaster_type: rank
+        }).eq('id', user.id);
+        profile.username = twitchName;
+        profile.avatar_url = avatar;
+        profile.broadcaster_type = rank;
+      }
+
+      currentProfile = profile;
+      document.getElementById('displayUsername').textContent = profile.username;
+      document.getElementById('statusInput').value = profile.status_text || '';
+      document.getElementById('discordInput').value = profile.discord_tag || '';
+      document.getElementById('visibleToggle').checked = profile.is_visible;
+
+      if (profile.avatar_url) {
+        var avatarEl = document.getElementById('userAvatar');
+        avatarEl.src = profile.avatar_url;
+        avatarEl.classList.remove('hidden');
+      }
+
+      if (profile.broadcaster_type) {
+        var rankEl = document.getElementById('userRankBadge');
+        rankEl.textContent = profile.broadcaster_type;
+        rankEl.classList.remove('hidden');
+      }
+    }
+
+    document.getElementById('twitchLoginBtn').addEventListener('click', async function() {
+      var res = await supabaseClient.auth.signInWithOAuth({
+        provider: 'twitch',
+        options: { redirectTo: window.location.origin }
+      });
+      if (res.error) showError(res.error.message);
+    });
+
+    logoutBtn.addEventListener('click', async function() {
+      await supabaseClient.auth.signOut();
+    });
+
+    function showError(msg) {
+      authError.textContent = msg;
+      authError.classList.remove('hidden');
+    }
+
+    function copyDiscord(tag, btn) {
+      navigator.clipboard.writeText(tag);
+      var oldText = btn.textContent;
+      btn.textContent = '✓ Kopiert!';
+      setTimeout(function() { btn.textContent = oldText; }, 2000);
+    }
+
+          var lastCoords = null;
+    var knownUserIds = {};
+    var firstScanDone = false;
+
+    function playRadarPing() {
+      if (!document.getElementById('soundToggle').checked) return;
+      try {
+        var AudioCtx = window.AudioContext || window.webkitAudioContext;
+        var ctx = new AudioCtx();
+        var osc = ctx.createOscillator();
+        var gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(587.33, ctx.currentTime); // D5
+        osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.15); // A5
+        gain.gain.setValueAtTime(0.15, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.6);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.6);
+      } catch (e) {}
+    }
+
+    document.getElementById('soundToggle').addEventListener('change', function() {
+      if (this.checked) playRadarPing();
+    });
+
+    async function runBackgroundRadarCheck(isAutoCheck) {
+      if (!lastCoords || !currentUser) return;
+      var rpcRes = await supabaseClient.rpc('get_nearby_users', {
+        my_lat: lastCoords.lat,
+        my_lng: lastCoords.lng,
+        filter_group: 'streamer',
+        max_radius_meters: 50000
+      });
+      if (rpcRes.error) return;
+
+      var listData = rpcRes.data ? rpcRes.data : [];
+      var foundNew = false;
+
+      for (var i = 0; i < listData.length; i++) {
+        var uid = listData[i].user_id;
+        if (firstScanDone && !knownUserIds[uid]) {
+          foundNew = true;
+        }
+        knownUserIds[uid] = true;
+      }
+
+      if (foundNew) {
+        playRadarPing();
+      }
+      firstScanDone = true;
+
+      if (isAutoCheck) {
+        document.getElementById('statusMsg').textContent = 'Auto-Radar aktiv (zuletzt: ' + new Date().toLocaleTimeString() + ')';
+      }
+      renderNearbyUsers(listData);
+    }
+
+    setInterval(function() {
+      runBackgroundRadarCheck(true);
+    }, 60000);
+
+    async function saveAndSearch(lat, lng, statusMsg) {
+      lastCoords = { lat: lat, lng: lng };
+      var newStatus = document.getElementById('statusInput').value;
+      var newDiscord = document.getElementById('discordInput').value.trim();
+      var isVisible = document.getElementById('visibleToggle').checked;
+
+      var updateRes = await supabaseClient.from('profiles').update({
+        location: 'POINT(' + lng + ' ' + lat + ')',
+        status_text: newStatus,
+        discord_tag: newDiscord,
+        is_visible: isVisible,
+        updated_at: new Date().toISOString()
+      }).eq('id', currentUser.id);
+
+      if (updateRes.error) {
+        statusMsg.textContent = 'Fehler beim Speichern: ' + updateRes.error.message;
+        return;
+      }
+
+      statusMsg.textContent = 'Zuletzt gescannt: ' + new Date().toLocaleTimeString() + ' (Auto-Check aktiv)';
+      await runBackgroundRadarCheck(false);
+    }
+
+    // Gespeicherte PLZ beim Laden wiederherstellen
+    var savedLoc = localStorage.getItem('saved_manual_loc');
+    if (savedLoc) document.getElementById('manualLocationInput').value = savedLoc;
+
+    document.getElementById('scanBtn').addEventListener('click', async function() {
+      var statusMsg = document.getElementById('statusMsg');
+      var manualLoc = document.getElementById('manualLocationInput').value.trim();
+      localStorage.setItem('saved_manual_loc', manualLoc);
+
+      if (manualLoc) {
+        statusMsg.textContent = 'Suche Koordinaten für "' + manualLoc + '"...';
+        try {
+          var geoUrl = P + 'nominatim.' + 'openstreetmap.' + 'org' + S + 'search?format=json&limit=1&q=' + encodeURIComponent(manualLoc);
+          var response = await fetch(geoUrl);
+          var results = await response.json();
+          if (!results || results.length === 0) {
+            statusMsg.textContent = 'Ort oder PLZ nicht gefunden. Bitte genauer eingeben.';
+            return;
+          }
+          await saveAndSearch(parseFloat(results[0].lat), parseFloat(results[0].lon), statusMsg);
+        } catch (err) {
+          statusMsg.textContent = 'Fehler bei der Ortssuche: ' + err.message;
+        }
+        return;
+      }
+
+      statusMsg.textContent = 'Ermittle Browser-Standort...';
+      if (!navigator.geolocation) {
+        statusMsg.textContent = 'Kein GPS verfügbar. Bitte gib oben eine PLZ oder Stadt ein.';
+        return;
+      }
+
+      navigator.geolocation.getCurrentPosition(async function(pos) {
+        await saveAndSearch(pos.coords.latitude, pos.coords.longitude, statusMsg);
+      }, function() {
+        statusMsg.textContent = 'Standort im Browser blockiert – gib einfach oben deine PLZ oder Stadt ein!';
+      });
+    });
+
+
+
+    function renderNearbyUsers(users) {
+      var list = document.getElementById('nearbyList');
+      document.getElementById('resultCount').textContent = users.length + ' gefunden';
+
+      if (users.length === 0) {
+        list.innerHTML = '<div class="text-center py-8 text-sm text-slate-500 bg-slate-900/50 rounded-xl border border-slate-800/50">Aktuell keine anderen Streamer im 50-km-Umkreis gefunden.</div>';
+        return;
+      }
+
+      var html = '';
+      for (var i = 0; i < users.length; i++) {
+        var u = users[i];
+        var twitchUrl = P + 'www.' + 'twitch.' + 'tv' + S + encodeURIComponent(u.username);
+        var avatarHtml = u.avatar_url
+          ? '<img src="' + u.avatar_url + '" class="w-12 h-12 rounded-full object-cover border border-purple-500/40" />'
+          : '<div class="w-12 h-12 rounded-full bg-slate-800 flex items-center justify-center font-bold text-purple-400">' + u.username.slice(0, 2).toUpperCase() + '</div>';
+
+        var rankHtml = u.broadcaster_type
+          ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 uppercase font-semibold">' + u.broadcaster_type + '</span>'
+          : '';
+
+        var discordBtn = u.discord_tag
+          ? '<button onclick="copyDiscord(\'' + u.discord_tag.replace(/'/g, "\\'") + '\', this)" title="Discord-Benutzernamen kopieren" class="text-xs bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 border border-indigo-500/30 px-2.5 py-1 rounded-lg transition">Discord: ' + u.discord_tag + ' 📋</button>'
+          : '';
+
+        html += '<div class="bg-slate-900 p-4 rounded-xl border border-slate-800 space-y-3">' +
+          '<div class="flex items-center justify-between">' +
+            '<div class="flex items-center gap-3">' + avatarHtml +
+              '<div>' +
+                '<div class="flex items-center gap-1.5">' +
+                  '<a href="' + twitchUrl + '" target="_blank" class="font-bold text-sm hover:text-purple-400 underline decoration-purple-500/50">' + u.username + ' ↗</a>' +
+                  rankHtml +
+                '</div>' +
+                '<div class="text-xs text-slate-400 mt-0.5">' + (u.status_text || '') + '</div>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="flex items-center justify-between pt-2 border-t border-slate-800/80">' +
+            '<span class="text-xs font-medium px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">' + u.distance_bucket + '</span>' +
+            discordBtn +
+          '</div>' +
+        '</div>';
+      }
+      list.innerHTML = html;
+    }
+	
+	    document.getElementById('sendFeedbackBtn').addEventListener('click', async function() {
+      var input = document.getElementById('feedbackInput');
+      var statusEl = document.getElementById('feedbackStatus');
+      var text = input.value.trim();
+
+      if (!text) {
+        statusEl.style.color = '#f87171';
+        statusEl.textContent = 'Bitte gib zuerst eine Nachricht ein.';
+        return;
+      }
+
+      statusEl.style.color = '#94a3b8';
+      statusEl.textContent = 'Sende Feedback...';
+
+      var res = await supabaseClient.from('feedback').insert({
+        user_id: currentUser.id,
+        username: currentProfile ? currentProfile.username : 'Unbekannt',
+        app_source: 'streamer',
+        message: text
+      });
+
+      if (res.error) {
+        statusEl.style.color = '#f87171';
+        statusEl.textContent = 'Fehler beim Senden: ' + res.error.message;
+        return;
+      }
+
+      input.value = '';
+      statusEl.style.color = '#34d399';
+      statusEl.textContent = '✓ Danke! Dein Feedback ist angekommen.';
+    });
+
+  </script>
+</body>
+</html>
