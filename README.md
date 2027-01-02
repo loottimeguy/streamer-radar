@@ -2,7 +2,7 @@
 
 **Live Streamer Radar** ist ein kostenloses, nicht-kommerzielles Community-Projekt, inspiriert vom klassischen Location-Based-Messenger *Meetro* (2005).
 
-Das Ziel: Twitch-Streamern helfen, andere Creator in ihrer groben Umgebung zu entdecken – für spontane IRL-Collabs, Technik-Austausch oder einfach einen Kaffee im echten Leben, ohne dass der genaue Wohnort preisgegeben wird.
+Das Ziel: Twitch-Streamern helfen, andere Streamer in ihrer groben Umgebung zu entdecken – für spontane IRL-Collabs, Technik-Austausch oder einfach einen Kaffee im echten Leben, ohne dass der genaue Wohnort preisgegeben wird.
 
 👉 **Live-App öffnen:** [Live Streamer Radar starten](https://loottimeguy.github.io/streamer-radar/) (https://loottimeguy.github.io/streamer-radar/)
 
