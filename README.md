@@ -10,11 +10,11 @@ Das Ziel: Twitch-Streamern helfen, andere Streamer in ihrer groben Umgebung zu e
 
 ## ✨ Hauptfunktionen
 
-* **🎥 Nur für Twitch-Creator:** Zugang ausschließlich per offiziellem Twitch OAuth 2.0 (inklusive Anzeige des *Affiliate*- bzw. *Partner*-Status).
+* **🎥 Nur für Twitch-Streamer:** Zugang ausschließlich per offiziellem Twitch OAuth 2.0 (inklusive Anzeige des *Affiliate*- bzw. *Partner*-Status).
 * **📍 Meetro-Prinzip (Fuzzy Location):** Keine Karte, keine GPS-Pins – andere Nutzer sehen ausschließlich grobe Entfernungsstufen (*Im selben Ort / Viertel (< 2,5 km)*, *Nachbarort (< 10 km)*, *In der Region (< 30 km)*).
 * **🗺️ Funktioniert auch ohne GPS:** Wer am Streaming-PC sitzt oder Standortfreigaben im Browser blockiert hat, gibt einfach seine **PLZ oder seinen Ort** ein.
 * **🔔 Live-Radar-Ping:** Solange der Browser-Tab offen ist, prüft die App alle 60 Sekunden im Hintergrund auf neue Streamer im Umkreis und spielt auf Wunsch einen dezenten Sonar-Ton ab.
-* **💬 Direkte Vernetzung:** Gefundene Creator lassen sich per Klick auf ihrem Twitch-Kanal besuchen oder über einen optional hinterlegten **Discord-Benutzernamen** anschreiben (ohne eigenen In-App-Chat).
+* **💬 Direkte Vernetzung:** Gefundene Streamer lassen sich per Klick auf ihrem Twitch-Kanal besuchen oder über einen optional hinterlegten **Discord-Benutzernamen** anschreiben.
 
 ---
 
@@ -41,4 +41,4 @@ Gerade für Streamer steht der Schutz der Privatsphäre an erster Stelle. Deshal
 
 ## ❓ Warum sehe ich noch niemanden in meiner Nähe?
 
-Wie bei jedem Radar gilt: *Es findet nur, was auch funkt.* Wenn dein Umkreis noch leer ist, teile den Link gerne mit befreundeten Streamern aus deiner Region – je mehr Creator ihre Region eintragen, desto schneller füllt sich der Radar!
+Wie bei jedem Radar gilt: *Es findet nur, was auch funkt.* Wenn dein Umkreis noch leer ist, teile den Link gerne mit befreundeten Streamern aus Deiner Region – je mehr Streamer sich in ihrer Region eintragen, desto schneller füllt sich der Radar!
