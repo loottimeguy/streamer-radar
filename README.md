@@ -4,7 +4,7 @@
 
 Das Ziel: Twitch-Streamern helfen, andere Creator in ihrer groben Umgebung zu entdecken – für spontane IRL-Collabs, Technik-Austausch oder einfach einen Kaffee im echten Leben, ohne dass der genaue Wohnort preisgegeben wird.
 
-👉 **Live-App öffnen:** [https://github.io](https://github.io)
+👉 **Live-App öffnen:** [[https://github.io](https://loottimeguy.github.io/streamer-radar/)]([https://github.io](https://loottimeguy.github.io/streamer-radar/))
 
 ---
 
